@@ -46,17 +46,27 @@ const Products = () => {
   }, [products, searchTerm, categoryFilter, priceFilter]);
 
   const fetchProducts = async () => {
-    try {
-      setLoading(true);
-      const response = await axios.get(`${API}/products`);
-      setProducts(response.data);
-    } catch (error) {
-      console.error('Error fetching products:', error);
-      toast.error('Failed to load products');
-    } finally {
-      setLoading(false);
-    }
-  };
+  try {
+    setLoading(true);
+    const response = await axios.get(`${API}/products`);
+    const data = response.data;
+
+    // Ensure it's always an array
+    const productsArray = Array.isArray(data)
+      ? data
+      : Array.isArray(data.products)
+      ? data.products
+      : [];
+
+    setProducts(productsArray);
+  } catch (error) {
+    console.error('Error fetching products:', error);
+    toast.error('Failed to load products');
+  } finally {
+    setLoading(false);
+  }
+};
+
 
   const filterProducts = () => {
     let filtered = [...products];

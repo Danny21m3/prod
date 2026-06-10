@@ -174,6 +174,8 @@ const ProductForm = ({ isOpen, onClose, product }) => {
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="Men">Men</SelectItem>
+                      <SelectItem value="Women">Women</SelectItem>
+                      <SelectItem value="Real Life Disney Princess">Real Life Disney Princess</SelectItem>
                       <SelectItem value="Skin Care">Skin Care</SelectItem>
                       <SelectItem value="Fresh Vegetable">Fresh Vegetable</SelectItem>
                       <SelectItem value="Fresh Fruits">Fresh Fruits</SelectItem>
